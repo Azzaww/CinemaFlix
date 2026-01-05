@@ -1,0 +1,454 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="CinemaFlixModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="CashierShifts">
+    <Key>
+      <PropertyRef Name="ShiftID" />
+    </Key>
+    <Property Name="ShiftID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CashierID" Type="int" Nullable="false" />
+    <Property Name="ShiftDate" Type="date" Nullable="false" />
+    <Property Name="StartTime" Type="datetime" Nullable="false" />
+    <Property Name="EndTime" Type="datetime" />
+    <Property Name="OpeningBalance" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="ClosingBalance" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="TotalTransactions" Type="int" />
+    <Property Name="TotalRevenue" Type="decimal" Precision="10" Scale="2" />
+  </EntityType>
+  <EntityType Name="Cinemas">
+    <Key>
+      <PropertyRef Name="CinemaID" />
+    </Key>
+    <Property Name="CinemaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CinemaName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="City" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Address" Type="text" Nullable="false" />
+    <Property Name="PhoneNumber" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="TotalStudios" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Genres">
+    <Key>
+      <PropertyRef Name="GenreID" />
+    </Key>
+    <Property Name="GenreID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GenreName" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Description" Type="text" />
+  </EntityType>
+  <EntityType Name="Movies">
+    <Key>
+      <PropertyRef Name="MovieID" />
+    </Key>
+    <Property Name="MovieID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="varchar" MaxLength="200" Nullable="false" />
+    <Property Name="GenreID" Type="int" Nullable="false" />
+    <Property Name="Duration" Type="int" Nullable="false" />
+    <Property Name="Director" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Producer" Type="varchar" MaxLength="100" />
+    <Property Name="Cast" Type="text" />
+    <Property Name="AgeRating" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="Synopsis" Type="text" />
+    <Property Name="ReleaseDate" Type="date" Nullable="false" />
+    <Property Name="PosterImage" Type="varchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="PromoCodes">
+    <Key>
+      <PropertyRef Name="PromoID" />
+    </Key>
+    <Property Name="PromoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PromoCode" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DiscountPercentage" Type="decimal" Precision="5" Scale="2" Nullable="false" />
+    <Property Name="MaxDiscount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="ValidFrom" Type="date" Nullable="false" />
+    <Property Name="ValidUntil" Type="date" Nullable="false" />
+    <Property Name="Description" Type="text" />
+  </EntityType>
+  <EntityType Name="SeatReservations">
+    <Key>
+      <PropertyRef Name="ReservationID" />
+    </Key>
+    <Property Name="ReservationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ShowtimeID" Type="int" Nullable="false" />
+    <Property Name="SeatID" Type="int" Nullable="false" />
+    <Property Name="TransactionID" Type="int" Nullable="false" />
+    <Property Name="Status" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Seats">
+    <Key>
+      <PropertyRef Name="SeatID" />
+    </Key>
+    <Property Name="SeatID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StudioID" Type="int" Nullable="false" />
+    <Property Name="SeatRow" Type="varchar" MaxLength="2" Nullable="false" />
+    <Property Name="SeatNumber" Type="int" Nullable="false" />
+    <Property Name="SeatType" Type="varchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Showtimes">
+    <Key>
+      <PropertyRef Name="ShowtimeID" />
+    </Key>
+    <Property Name="ShowtimeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ShowtimeCode" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="MovieID" Type="int" Nullable="false" />
+    <Property Name="StudioID" Type="int" Nullable="false" />
+    <Property Name="ShowDate" Type="date" Nullable="false" />
+    <Property Name="ShowTime" Type="time" Precision="7" Nullable="false" />
+    <Property Name="BasePrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PremiumSeatPrice" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="CoupleSeatPrice" Type="decimal" Precision="10" Scale="2" />
+  </EntityType>
+  <EntityType Name="ShowtimeStatusChanges">
+    <Key>
+      <PropertyRef Name="ChangeID" />
+    </Key>
+    <Property Name="ChangeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ShowtimeID" Type="int" Nullable="false" />
+    <Property Name="Status" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="NewStudioID" Type="int" />
+    <Property Name="ChangeDateTime" Type="datetime" />
+    <Property Name="Remarks" Type="text" />
+  </EntityType>
+  <EntityType Name="Studios">
+    <Key>
+      <PropertyRef Name="StudioID" />
+    </Key>
+    <Property Name="StudioID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CinemaID" Type="int" Nullable="false" />
+    <Property Name="StudioNumber" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="StudioType" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="TotalSeats" Type="int" Nullable="false" />
+    <Property Name="TotalRows" Type="int" Nullable="false" />
+    <Property Name="SeatsPerRow" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TransactionDetails">
+    <Key>
+      <PropertyRef Name="DetailID" />
+    </Key>
+    <Property Name="DetailID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TransactionID" Type="int" Nullable="false" />
+    <Property Name="PassengerName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="PassengerTitle" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="SeatID" Type="int" Nullable="false" />
+    <Property Name="TicketPrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Transactions">
+    <Key>
+      <PropertyRef Name="TransactionID" />
+    </Key>
+    <Property Name="TransactionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TransactionCode" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="CashierID" Type="int" Nullable="false" />
+    <Property Name="ShowtimeID" Type="int" Nullable="false" />
+    <Property Name="CustomerName" Type="varchar" MaxLength="100" />
+    <Property Name="CustomerPhone" Type="varchar" MaxLength="15" />
+    <Property Name="TransactionDate" Type="datetime" />
+    <Property Name="TotalTickets" Type="int" Nullable="false" />
+    <Property Name="Subtotal" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PromoID" Type="int" />
+    <Property Name="DiscountAmount" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="TotalPayment" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PaymentMethod" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="PaymentStatus" Type="varchar" MaxLength="20" />
+    <Property Name="RefundDate" Type="datetime" />
+    <Property Name="RefundBy" Type="int" />
+    <Property Name="RefundReason" Type="text" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Username" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Password" Type="varchar" MaxLength="255" Nullable="false" />
+    <Property Name="FullName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="PhoneNumber" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+    <Property Name="Role" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime" />
+  </EntityType>
+  <Association Name="FK__CashierSh__Cashi__6C190EBB">
+    <End Role="Users" Type="Self.Users" Multiplicity="1" />
+    <End Role="CashierShifts" Type="Self.CashierShifts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserID" />
+      </Principal>
+      <Dependent Role="CashierShifts">
+        <PropertyRef Name="CashierID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Movies__GenreID__412EB0B6">
+    <End Role="Genres" Type="Self.Genres" Multiplicity="1" />
+    <End Role="Movies" Type="Self.Movies" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Genres">
+        <PropertyRef Name="GenreID" />
+      </Principal>
+      <Dependent Role="Movies">
+        <PropertyRef Name="GenreID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SeatReser__SeatI__07C12930">
+    <End Role="Seats" Type="Self.Seats" Multiplicity="1" />
+    <End Role="SeatReservations" Type="Self.SeatReservations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Seats">
+        <PropertyRef Name="SeatID" />
+      </Principal>
+      <Dependent Role="SeatReservations">
+        <PropertyRef Name="SeatID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SeatReser__Showt__06CD04F7">
+    <End Role="Showtimes" Type="Self.Showtimes" Multiplicity="1" />
+    <End Role="SeatReservations" Type="Self.SeatReservations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Showtimes">
+        <PropertyRef Name="ShowtimeID" />
+      </Principal>
+      <Dependent Role="SeatReservations">
+        <PropertyRef Name="ShowtimeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SeatReser__Trans__08B54D69">
+    <End Role="Transactions" Type="Self.Transactions" Multiplicity="1" />
+    <End Role="SeatReservations" Type="Self.SeatReservations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Transactions">
+        <PropertyRef Name="TransactionID" />
+      </Principal>
+      <Dependent Role="SeatReservations">
+        <PropertyRef Name="TransactionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Seats__StudioID__52593CB8">
+    <End Role="Studios" Type="Self.Studios" Multiplicity="1" />
+    <End Role="Seats" Type="Self.Seats" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Studios">
+        <PropertyRef Name="StudioID" />
+      </Principal>
+      <Dependent Role="Seats">
+        <PropertyRef Name="StudioID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Showtimes__Movie__5AEE82B9">
+    <End Role="Movies" Type="Self.Movies" Multiplicity="1" />
+    <End Role="Showtimes" Type="Self.Showtimes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Movies">
+        <PropertyRef Name="MovieID" />
+      </Principal>
+      <Dependent Role="Showtimes">
+        <PropertyRef Name="MovieID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ShowtimeS__NewSt__619B8048">
+    <End Role="Studios" Type="Self.Studios" Multiplicity="0..1" />
+    <End Role="ShowtimeStatusChanges" Type="Self.ShowtimeStatusChanges" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Studios">
+        <PropertyRef Name="StudioID" />
+      </Principal>
+      <Dependent Role="ShowtimeStatusChanges">
+        <PropertyRef Name="NewStudioID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ShowtimeS__Showt__60A75C0F">
+    <End Role="Showtimes" Type="Self.Showtimes" Multiplicity="1" />
+    <End Role="ShowtimeStatusChanges" Type="Self.ShowtimeStatusChanges" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Showtimes">
+        <PropertyRef Name="ShowtimeID" />
+      </Principal>
+      <Dependent Role="ShowtimeStatusChanges">
+        <PropertyRef Name="ShowtimeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Showtimes__Studi__5BE2A6F2">
+    <End Role="Studios" Type="Self.Studios" Multiplicity="1" />
+    <End Role="Showtimes" Type="Self.Showtimes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Studios">
+        <PropertyRef Name="StudioID" />
+      </Principal>
+      <Dependent Role="Showtimes">
+        <PropertyRef Name="StudioID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Studios__CinemaI__4CA06362">
+    <End Role="Cinemas" Type="Self.Cinemas" Multiplicity="1" />
+    <End Role="Studios" Type="Self.Studios" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Cinemas">
+        <PropertyRef Name="CinemaID" />
+      </Principal>
+      <Dependent Role="Studios">
+        <PropertyRef Name="CinemaID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Transacti__Cashi__787EE5A0">
+    <End Role="Users" Type="Self.Users" Multiplicity="1" />
+    <End Role="Transactions" Type="Self.Transactions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserID" />
+      </Principal>
+      <Dependent Role="Transactions">
+        <PropertyRef Name="CashierID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Transacti__Promo__7A672E12">
+    <End Role="PromoCodes" Type="Self.PromoCodes" Multiplicity="0..1" />
+    <End Role="Transactions" Type="Self.Transactions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PromoCodes">
+        <PropertyRef Name="PromoID" />
+      </Principal>
+      <Dependent Role="Transactions">
+        <PropertyRef Name="PromoID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Transacti__Refun__7B5B524B">
+    <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+    <End Role="Transactions" Type="Self.Transactions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserID" />
+      </Principal>
+      <Dependent Role="Transactions">
+        <PropertyRef Name="RefundBy" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Transacti__SeatI__01142BA1">
+    <End Role="Seats" Type="Self.Seats" Multiplicity="1" />
+    <End Role="TransactionDetails" Type="Self.TransactionDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Seats">
+        <PropertyRef Name="SeatID" />
+      </Principal>
+      <Dependent Role="TransactionDetails">
+        <PropertyRef Name="SeatID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Transacti__Showt__797309D9">
+    <End Role="Showtimes" Type="Self.Showtimes" Multiplicity="1" />
+    <End Role="Transactions" Type="Self.Transactions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Showtimes">
+        <PropertyRef Name="ShowtimeID" />
+      </Principal>
+      <Dependent Role="Transactions">
+        <PropertyRef Name="ShowtimeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Transacti__Trans__00200768">
+    <End Role="Transactions" Type="Self.Transactions" Multiplicity="1" />
+    <End Role="TransactionDetails" Type="Self.TransactionDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Transactions">
+        <PropertyRef Name="TransactionID" />
+      </Principal>
+      <Dependent Role="TransactionDetails">
+        <PropertyRef Name="TransactionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="CinemaFlixModelStoreContainer">
+    <EntitySet Name="CashierShifts" EntityType="Self.CashierShifts" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Cinemas" EntityType="Self.Cinemas" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Genres" EntityType="Self.Genres" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Movies" EntityType="Self.Movies" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PromoCodes" EntityType="Self.PromoCodes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SeatReservations" EntityType="Self.SeatReservations" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Seats" EntityType="Self.Seats" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Showtimes" EntityType="Self.Showtimes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ShowtimeStatusChanges" EntityType="Self.ShowtimeStatusChanges" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Studios" EntityType="Self.Studios" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TransactionDetails" EntityType="Self.TransactionDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Transactions" EntityType="Self.Transactions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__CashierSh__Cashi__6C190EBB" Association="Self.FK__CashierSh__Cashi__6C190EBB">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="CashierShifts" EntitySet="CashierShifts" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Movies__GenreID__412EB0B6" Association="Self.FK__Movies__GenreID__412EB0B6">
+      <End Role="Genres" EntitySet="Genres" />
+      <End Role="Movies" EntitySet="Movies" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SeatReser__SeatI__07C12930" Association="Self.FK__SeatReser__SeatI__07C12930">
+      <End Role="Seats" EntitySet="Seats" />
+      <End Role="SeatReservations" EntitySet="SeatReservations" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SeatReser__Showt__06CD04F7" Association="Self.FK__SeatReser__Showt__06CD04F7">
+      <End Role="Showtimes" EntitySet="Showtimes" />
+      <End Role="SeatReservations" EntitySet="SeatReservations" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SeatReser__Trans__08B54D69" Association="Self.FK__SeatReser__Trans__08B54D69">
+      <End Role="Transactions" EntitySet="Transactions" />
+      <End Role="SeatReservations" EntitySet="SeatReservations" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Seats__StudioID__52593CB8" Association="Self.FK__Seats__StudioID__52593CB8">
+      <End Role="Studios" EntitySet="Studios" />
+      <End Role="Seats" EntitySet="Seats" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Showtimes__Movie__5AEE82B9" Association="Self.FK__Showtimes__Movie__5AEE82B9">
+      <End Role="Movies" EntitySet="Movies" />
+      <End Role="Showtimes" EntitySet="Showtimes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ShowtimeS__NewSt__619B8048" Association="Self.FK__ShowtimeS__NewSt__619B8048">
+      <End Role="Studios" EntitySet="Studios" />
+      <End Role="ShowtimeStatusChanges" EntitySet="ShowtimeStatusChanges" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ShowtimeS__Showt__60A75C0F" Association="Self.FK__ShowtimeS__Showt__60A75C0F">
+      <End Role="Showtimes" EntitySet="Showtimes" />
+      <End Role="ShowtimeStatusChanges" EntitySet="ShowtimeStatusChanges" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Showtimes__Studi__5BE2A6F2" Association="Self.FK__Showtimes__Studi__5BE2A6F2">
+      <End Role="Studios" EntitySet="Studios" />
+      <End Role="Showtimes" EntitySet="Showtimes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Studios__CinemaI__4CA06362" Association="Self.FK__Studios__CinemaI__4CA06362">
+      <End Role="Cinemas" EntitySet="Cinemas" />
+      <End Role="Studios" EntitySet="Studios" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Transacti__Cashi__787EE5A0" Association="Self.FK__Transacti__Cashi__787EE5A0">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Transactions" EntitySet="Transactions" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Transacti__Promo__7A672E12" Association="Self.FK__Transacti__Promo__7A672E12">
+      <End Role="PromoCodes" EntitySet="PromoCodes" />
+      <End Role="Transactions" EntitySet="Transactions" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Transacti__Refun__7B5B524B" Association="Self.FK__Transacti__Refun__7B5B524B">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Transactions" EntitySet="Transactions" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Transacti__SeatI__01142BA1" Association="Self.FK__Transacti__SeatI__01142BA1">
+      <End Role="Seats" EntitySet="Seats" />
+      <End Role="TransactionDetails" EntitySet="TransactionDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Transacti__Showt__797309D9" Association="Self.FK__Transacti__Showt__797309D9">
+      <End Role="Showtimes" EntitySet="Showtimes" />
+      <End Role="Transactions" EntitySet="Transactions" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Transacti__Trans__00200768" Association="Self.FK__Transacti__Trans__00200768">
+      <End Role="Transactions" EntitySet="Transactions" />
+      <End Role="TransactionDetails" EntitySet="TransactionDetails" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

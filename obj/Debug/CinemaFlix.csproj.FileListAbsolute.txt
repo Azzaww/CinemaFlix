@@ -1,0 +1,12 @@
+C:\latihan lks\CinemaFlix\CinemaFlix\bin\Debug\CinemaFlix.exe.config
+C:\latihan lks\CinemaFlix\CinemaFlix\bin\Debug\CinemaFlix.exe
+C:\latihan lks\CinemaFlix\CinemaFlix\bin\Debug\CinemaFlix.pdb
+C:\latihan lks\CinemaFlix\CinemaFlix\bin\Debug\EntityFramework.dll
+C:\latihan lks\CinemaFlix\CinemaFlix\bin\Debug\EntityFramework.xml
+C:\latihan lks\CinemaFlix\CinemaFlix\obj\Debug\CinemaFlix.csproj.AssemblyReference.cache
+C:\latihan lks\CinemaFlix\CinemaFlix\obj\Debug\CinemaFlix.Properties.Resources.resources
+C:\latihan lks\CinemaFlix\CinemaFlix\obj\Debug\CinemaFlix.csproj.GenerateResource.cache
+C:\latihan lks\CinemaFlix\CinemaFlix\obj\Debug\CinemaFlix.csproj.CoreCompileInputs.cache
+C:\latihan lks\CinemaFlix\CinemaFlix\obj\Debug\CinemaFlix.csproj.Up2Date
+C:\latihan lks\CinemaFlix\CinemaFlix\obj\Debug\CinemaFlix.exe
+C:\latihan lks\CinemaFlix\CinemaFlix\obj\Debug\CinemaFlix.pdb
